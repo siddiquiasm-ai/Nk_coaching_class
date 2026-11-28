@@ -1,0 +1,12 @@
+{
+  "name": "nk-coaching-nasreen-miss",
+  "version": "2.0.0",
+  "description": "N,K_Coaching_Class BY = Nasreen Miss - Bilingual Board Notes, Quizzes, Flashcards, Homework & YouTube Hub",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
