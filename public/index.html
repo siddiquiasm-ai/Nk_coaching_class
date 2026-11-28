@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d0a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>N,K_Coaching_Class BY = Nasreen Miss | Chapter Notes &amp; Video Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Fixed Architectural Grid Overlay -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Live Notice & Exam Countdown Strip -->
+  <div class="top-notice-bar" id="topNoticeBar" hidden>
+    <div class="notice-inner">
+      <span class="notice-badge">📢 NOTICE</span>
+      <span id="noticeText"></span>
+      <span class="notice-countdown" id="noticeCountdown" hidden></span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar (Reference: f_002) -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-text">N,K<span class="mint-accent">_</span>Coaching<span class="mint-accent">_</span>Class</span>
+        <span class="brand-sub">BY = Nasreen Miss</span>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-dropdown">
+          <a href="#chapters-hub" class="nav-link"><span data-i18n="nav_subjects">Subjects</span> <span class="chev">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="#chapters-hub" data-jump="ch-8-metallurgy">Science Part 1 · Metallurgy</a>
+            <a href="#chapters-hub" data-jump="ch-9-carbon">Science Part 1 · Carbon Compounds</a>
+            <a href="#chapters-hub" data-jump="ch-7-lenses">Science Part 1 · Lenses</a>
+            <a href="#chapters-hub" data-jump="ch-10-space">Science Part 1 · Space Missions</a>
+            <a href="#chapters-hub" data-jump="ch-6-animal">Science Part 2 · Classification</a>
+          </div>
+        </div>
+        <a href="#chapters-hub" class="nav-link" data-i18n="nav_notes">Chapter Notes</a>
+        <a href="#youtube-channel" class="nav-link" data-i18n="nav_videos">YouTube Channel</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">1 · English</button>
+          <button type="button" class="lang-btn" data-lang="ur">2 · پاک اردو</button>
+        </div>
+        <button class="icon-btn" id="searchToggleBtn" title="Search chapters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <a class="icon-btn" href="#youtube-channel" title="YouTube Channel Lectures">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </a>
+        <button class="icon-btn" id="adminDoorBtn" title="Admin Login">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        </button>
+        <button class="btn-mint-pill" id="pwaInstallBtn" hidden>📲 Install App</button>
+        <button class="btn-mint-pill" id="openAdminBtn" data-i18n="btn_upload_notes">Upload Notes</button>
+      </div>
+    </div>
+
+    <!-- Expandable Quick Search Bar -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="search-drawer-inner">
+        <input type="text" id="chapterSearchInput" placeholder="Search chapter name, topic, or PDF notes..." autocomplete="off" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: DARK HERO + ANIMATED V-MODEL SCHEMATIC + 6 ISOMETRIC CARDS (f_002) -->
+  <section class="hero-section" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy reveal-up">
+        <div class="eyebrow-dark">
+          <span class="pulse-dot"></span> <span data-i18n="hero_eyebrow">N,K_COACHING_CLASS · BY NASREEN MISS</span>
+        </div>
+        <button type="button" class="hero-new-pill" id="heroNewUploadPill" hidden>
+          <span class="new-badge" data-i18n="badge_new">NEW UPLOAD</span>
+          <span id="heroNewUploadText">Latest YouTube Lecture</span>
+          <span>▶</span>
+        </button>
+        <h1 class="hero-title" id="heroTitle">
+          Master and download <span class="mint-gradient">chapter notes</span> fast
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_sub">
+          Access structured board-exam PDFs and synced YouTube video explanations curated by Nasreen Miss with unmistakable speed and clarity.
+        </p>
+        <div class="hero-ctas">
+          <a href="#chapters-hub" class="btn-mint-lg" data-i18n="cta_download_notes">Download Notes</a>
+          <button class="btn-dark-glass" id="heroWatchBtn">
+            <span class="play-tri">▶</span> <span data-i18n="cta_watch_video">Watch Video</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exact V-Model Learning Flow Blueprint SVG/HTML Graphic -->
+      <div class="hero-schematic reveal-up" style="--delay:0.12s">
+        <div class="v-model-wrap">
+          <svg class="v-connectors" viewBox="0 0 560 360" fill="none" aria-hidden="true">
+            <!-- Outer V blueprint lines matching reference -->
+            <path d="M 35 65 L 185 325 L 375 325 L 525 65" stroke="rgba(54,249,174,0.2)" stroke-width="1.2"/>
+            <path d="M 100 65 L 220 275 L 340 275 L 460 65" stroke="rgba(54,249,174,0.14)" stroke-width="1"/>
+            <!-- Animated signal pulse path -->
+            <path class="signal-path" d="M 80 80 L 225 80 L 245 145 L 270 215 L 295 280 L 445 100" stroke="url(#pulseGrad)" stroke-width="2" stroke-dasharray="10 140"/>
+            <defs>
+              <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(54,249,174,0)"/>
+                <stop offset="50%" stop-color="#36F9AE"/>
+                <stop offset="100%" stop-color="rgba(54,249,174,0)"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Slanted Parallelogram Nodes matching f_002 -->
+          <button class="v-node n-left" data-vstep="0">
+            <span id="vNode0">Concept overview,<br>syllabus map</span>
+          </button>
+
+          <button class="v-node n-top-mid is-active" data-vstep="1">
+            <span class="scan-bar"></span>
+            <span id="vNode1">Chapter notes<br>&amp; PDF study</span>
+          </button>
+
+          <button class="v-node n-mid" data-vstep="2">
+            <span id="vNode2">Formula &amp;<br>diagram focus</span>
+          </button>
+
+          <button class="v-node n-bottom" data-vstep="3">
+            <span id="vNode3">YouTube video<br>revision</span>
+          </button>
+
+          <div class="v-node-ghost n-right" aria-hidden="true">
+            <span id="vNode4">Board Exam<br>95%+ Mastery</span>
+          </div>
+        </div>
+        <div class="v-caption" id="vCaption">Step 2 active · Download structured PDF notes &amp; watch synced YouTube concepts</div>
+      </div>
+    </div>
+
+    <!-- Bottom 6 Isometric Subject Cards (Reference: f_002 bottom strip) -->
+    <div class="container">
+      <div class="iso-strip" id="isoStrip">
+        <!-- Populated by app.js with crisp isometric SVGs -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TABBED CHAPTER NOTES & YOUTUBE HUB (Reference: f_005) -->
+  <section class="chapters-section" id="chapters-hub">
+    <div class="container">
+      <div class="section-header-center reveal-up">
+        <div class="micro-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          <span data-i18n="hub_eyebrow">CHAPTER NOTES &amp; LECTURES</span>
+        </div>
+        <h2 class="sec-title-dark" id="hubTitle">
+          Our chapter <span class="mint-text">resources</span>
+        </h2>
+      </div>
+
+      <!-- Class & Medium Filter Pills -->
+      <div class="filter-pills reveal-up" id="filterPills" role="group" aria-label="Filter by Class or Medium">
+        <button class="filter-pill active" data-filter="All" data-i18n="filter_all">All Chapters</button>
+        <button class="filter-pill" data-filter="Class 10" data-i18n="filter_c10">Class 10</button>
+        <button class="filter-pill" data-filter="Class 9" data-i18n="filter_c9">Class 9</button>
+        <button class="filter-pill" data-filter="Urdu & Prep" data-i18n="filter_urdu">Urdu &amp; Prep</button>
+        <button class="filter-pill" data-filter="PYQs & Formulas" data-i18n="filter_pyq">PYQs &amp; Formulas</button>
+        <button class="filter-pill mock-pill" id="startMockTestBtn" type="button" data-i18n="btn_mock_test">🎯 15-Min Board Mock Test</button>
+      </div>
+
+      <!-- Student Private Revision Progress Bar + 1-Click Offline Pack -->
+      <div class="progress-strip reveal-up" id="progressStrip">
+        <div class="prog-info">
+          <span id="progLabel">Your Revision Progress: 0 / 5 Chapters</span>
+          <span id="progPct" style="color:var(--mint);font-weight:700;">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span id="offlineStatusTxt" style="font-size:0.74rem;color:#93ab9f;">Study in Airplane Mode / low data</span>
+          <button type="button" class="fp-edit-btn" id="saveOfflinePackBtn" data-i18n="btn_save_offline">📦 Save All Notes Offline</button>
+        </div>
+      </div>
+
+      <!-- Folder-Tab Switcher Container -->
+      <div class="folder-showcase reveal-up">
+        <div class="folder-tabs" id="folderTabs" role="tablist">
+          <!-- Dynamically generated folder tabs -->
+        </div>
+
+        <div class="folder-panel" id="folderPanel">
+          <div class="fp-left">
+            <div class="fp-top">
+              <span class="fp-pill" id="fpCategory">SCIENCE PART 1 · CH 8</span>
+              <h3 class="fp-title" id="fpTitle">Metallurgy Complete Chapter Notes</h3>
+              <p class="fp-desc" id="fpDesc"></p>
+              <div class="fp-meta" id="fpMeta"></div>
+              <div class="fp-connected-vids" id="fpConnectedVids" hidden></div>
+            </div>
+            <div class="fp-actions">
+              <a href="#" class="fp-download-link" id="fpDownloadBtn">
+                <span data-i18n="btn_dl_pdf">Download pdf</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+              </a>
+              <button class="fp-preview-btn" id="fpPreviewPdfBtn" data-i18n="btn_preview_pdf">Preview PDF</button>
+              <button class="fp-quiz-btn" id="fpQuizBtn" data-i18n="btn_quiz">Practice Quiz 📝</button>
+              <button class="fp-flash-btn" id="fpFlashcardsBtn" type="button" data-i18n="btn_flashcards">⚡ Flashcards</button>
+              <button class="fp-revise-btn" id="fpMarkRevisedBtn">○ Mark Revised</button>
+              <button class="fp-share-btn" id="fpShareBtn" type="button" data-i18n="btn_share_ch">🔗 Share</button>
+              <button class="fp-video-btn" id="fpWatchVideoBtn">
+                <span class="play-circle">▶</span> <span data-i18n="btn_watch_yt">Watch YouTube Video</span>
+              </button>
+              <button class="fp-delete-btn" id="fpDeleteBtn" title="Admin: Delete Chapter" hidden>Delete</button>
+            </div>
+          </div>
+
+          <div class="fp-right" id="fpRightStage">
+            <!-- Toggles between Isometric Chapter Visual, Inline PDF Viewer, Embedded YouTube Player, & Practice Quiz -->
+            <div class="fp-visual-wrap" id="fpVisualWrap"></div>
+            <div class="fp-player-wrap" id="fpPlayerWrap" hidden>
+              <div class="fp-player-bar">
+                <span id="fpPlayerTitle">YouTube Lecture</span>
+                <button class="fp-close-vid" id="fpCloseVidBtn">✕ Back to Illustration</button>
+              </div>
+              <div class="iframe-ratio" id="fpIframeMount"></div>
+            </div>
+            <div class="fp-quiz-wrap" id="fpQuizWrap" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full All-Chapters Grid for Quick Bulk Access -->
+      <div class="library-bar">
+        <span class="library-label">ALL UPLOADED CHAPTERS (<span id="chapterCount">0</span>)</span>
+        <button class="library-add-btn" id="quickAddChapterBtn">+ Admin Upload PDF &amp; Video</button>
+      </div>
+      <div class="chapters-mini-grid" id="chaptersMiniGrid"></div>
+
+      <!-- LIVE AUTO-SYNCED YOUTUBE CHANNEL FEED (UCmMf68mOuzpRhnD631aa6Yg) -->
+      <div class="yt-channel-hub" id="youtube-channel">
+        <div class="yt-hub-header">
+          <div>
+            <div class="micro-badge" style="margin-bottom:4px;">
+              <span class="pulse-dot"></span> <span data-i18n="yt_eyebrow">AUTO-SYNCED YOUTUBE CHANNEL · UCmMf68mOuzpRhnD631aa6Yg</span>
+            </div>
+            <h3 class="yt-hub-title"><span data-i18n="yt_heading_pre">Latest Uploads from</span> <span class="mint-text" id="ytChannelName">Wasim Khatib</span></h3>
+            <div class="yt-hub-sub" id="ytSyncMeta">Checking YouTube feed automatically for newly uploaded lectures...</div>
+          </div>
+          <div class="yt-hub-actions">
+            <button class="btn-dark-glass" id="ytSyncNowBtn" data-i18n="yt_sync_btn">↻ Sync New Videos</button>
+            <a class="btn-mint-pill" href="https://www.youtube.com/channel/UCmMf68mOuzpRhnD631aa6Yg" target="_blank" rel="noopener" style="text-decoration:none;" data-i18n="yt_open_ch">Open YouTube Channel ↗</a>
+          </div>
+        </div>
+        <div class="yt-spotlight" id="ytSpotlightBox" hidden></div>
+        <div class="yt-videos-grid" id="ytVideosGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIGHT SCROLL-SCRUBBED KINETIC HEADLINE + 3 PAIN POINT CARDS (Reference: f_011) -->
+  <section class="light-section" id="challenges">
+    <div class="container">
+      <div class="eyebrow-light">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span data-i18n="chal_eyebrow">STUDY CHALLENGES</span>
+      </div>
+
+      <!-- Continuous Scroll-Scrubbed Kinetic Text -->
+      <h2 class="kinetic-headline" id="kineticHeadline1" data-scrub="headline">
+        <span class="kw">You're</span> <span class="kw">expected</span> <span class="kw">to</span> <span class="kw">score</span>
+        <span class="kw kw-mint">high,</span> <span class="kw kw-mint">accurate</span> <span class="kw">marks,</span>
+        <span class="kw">but</span> <span class="kw">scattered</span> <span class="kw">textbooks</span>
+        <span class="kw">can't</span> <span class="kw">deliver</span>
+        <span class="kw kw-mint">exam-ready</span> <span class="kw">clarity</span>
+      </h2>
+
+      <!-- 3 Mint-Tinted Architectural Cards -->
+      <div class="cards-trio reveal-up">
+        <div class="trio-card">
+          <div class="trio-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E7D76" stroke-width="1.7"><rect x="7" y="4" width="10" height="16" rx="2"/><line x1="10" y1="8" x2="14" y2="8"/><rect x="9.5" y="13.5" width="5" height="3.5" rx="0.8" fill="#36F9AE" stroke="#24C98B"/></svg>
+          </div>
+          <p data-i18n="card1_p">No easy way to gather clean chapter PDFs, reactions, and labeled diagrams in one organized study hub before tests.</p>
+        </div>
+
+        <div class="trio-card">
+          <div class="trio-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E7D76" stroke-width="1.7"><circle cx="9" cy="15" r="2.2"/><circle cx="15" cy="9" r="2.2"/><path d="M10.5 13.5l3-3"/><circle cx="12" cy="12" r="1.5" fill="#36F9AE" stroke="none"/></svg>
+          </div>
+          <p data-i18n="card2_p">No simple link connecting written chapter definitions directly with clear Urdu &amp; English YouTube video walkthroughs.</p>
+        </div>
+
+        <div class="trio-card">
+          <div class="trio-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6E7D76" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M14 9l3 3m0-3l-3 3" stroke="#24C98B" stroke-width="2"/></svg>
+          </div>
+          <p data-i18n="card3_p">No direct teacher-curated revision path highlighting exact board-exam answers prepared by Nasreen Miss.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Atmospheric Mint Horizon Section (Reference: grid t=6.0..6.5s) -->
+    <div class="mint-horizon-band">
+      <div class="container">
+        <div class="eyebrow-light">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="#24C98B" stroke="none"/></svg>
+          <span data-i18n="resp_eyebrow">OUR RESPONSE</span>
+        </div>
+        <h2 class="kinetic-headline kinetic-lg" id="kineticHeadline2" data-scrub="response">
+          <span class="kw">N,K_Coaching_Class</span> <span class="kw">gives</span> <span class="kw">students</span> <span class="kw">the</span>
+          <span class="kw kw-mint">guidance</span> <span class="kw kw-mint">of</span> <span class="kw kw-mint">Nasreen</span> <span class="kw kw-mint">Miss,</span>
+          <span class="kw">so</span> <span class="kw">you</span> <span class="kw">master</span> <span class="kw">chapters</span>
+          <span class="kw kw-mint">quicker</span> <span class="kw kw-mint">than</span> <span class="kw kw-mint">ever</span>
+        </h2>
+        <p class="horizon-sub" data-i18n="resp_sub">
+          Every chapter notes PDF is structured neatly alongside step-by-step YouTube video lessons. Download offline anytime or revise live before your exams.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK STATEMENT DIVIDER (Reference: grid t=7.0s) -->
+  <section class="dark-banner">
+    <div class="container reveal-up">
+      <div class="micro-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8l6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z"/></svg>
+        <span data-i18n="found_eyebrow">ACADEMIC FOUNDATION</span>
+      </div>
+      <h2 class="dark-banner-title" id="darkBannerTitle">We built our clarity in<br><span class="mint-text">science &amp; board coaching</span></h2>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BENTO STATS GRID + INTERACTIVE S-CURVE MASTERY GRAPH (Reference: f_020) -->
+  <section class="bento-curve-section" id="mastery-metrics">
+    <div class="bento-grid">
+      <div class="bento-intro">
+        <div>
+          <span class="fp-pill" data-i18n="bento_pill">🏫 N,K_COACHING_CLASS · NASREEN MISS</span>
+          <p class="bento-copy" data-i18n="bento_copy">
+            Focused board preparation is our proving ground. By pairing downloadable PDF summaries with clear Urdu &amp; English YouTube explanations, Nasreen Miss helps students achieve top marks effortlessly.
+          </p>
+        </div>
+        <div class="bento-btn-row">
+          <a href="#chapters-hub" class="btn-mint-lg" data-i18n="cta_download_notes">Download Notes</a>
+          <a href="#youtube-channel" class="btn-outline-light" style="text-decoration:none;display:inline-flex;align-items:center;" data-i18n="nav_videos">YouTube Channel</a>
+          <button class="btn-outline-light" id="bentoAdminBtn" data-i18n="btn_admin_up">Admin Upload</button>
+        </div>
+      </div>
+
+      <div class="bento-stats">
+        <div class="stat-cell reveal-up">
+          <div class="stat-num">100%</div>
+          <div class="stat-label" data-i18n="stat1">Free downloadable chapter PDFs</div>
+        </div>
+        <div class="stat-cell reveal-up" style="--delay:0.06s">
+          <div class="stat-num">10+</div>
+          <div class="stat-label" data-i18n="stat2">Years teaching board Science &amp; Urdu</div>
+        </div>
+        <div class="stat-cell reveal-up" style="--delay:0.12s">
+          <div class="stat-num">99.2%</div>
+          <div class="stat-label" data-i18n="stat3">Student concept clarity score</div>
+        </div>
+        <div class="stat-cell reveal-up" style="--delay:0.18s">
+          <div class="stat-num">HD + PDF</div>
+          <div class="stat-label" data-i18n="stat4">Synced YouTube &amp; written notes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated S-Curve Chart (Reference: f_020 bottom) -->
+    <div class="curve-stage" id="curveStage">
+      <div class="axis-y">
+        <span data-i18n="axis_low">LOW</span>
+        <span class="axis-title" data-i18n="axis_mastery">CONCEPT MASTERY</span>
+        <span data-i18n="axis_high">HIGH</span>
+      </div>
+
+      <div class="curve-canvas">
+        <svg class="s-curve-svg" viewBox="0 0 1100 330" preserveAspectRatio="none">
+          <!-- Subtle grid lines -->
+          <line x1="0" y1="82" x2="1100" y2="82" stroke="#E0E8E3" stroke-dasharray="4 6"/>
+          <line x1="0" y1="165" x2="1100" y2="165" stroke="#E0E8E3" stroke-dasharray="4 6"/>
+          <line x1="0" y1="248" x2="1100" y2="248" stroke="#E0E8E3" stroke-dasharray="4 6"/>
+
+          <!-- Animated S-curve path matching f_020 -->
+          <path id="masteryPath"
+            d="M 20 302 C 180 302, 260 280, 390 210 C 520 140, 620 68, 820 55 L 1070 46"
+            fill="none"
+            stroke="#2CC98F"
+            stroke-width="2.4"
+            stroke-linecap="round"/>
+        </svg>
+
+        <!-- Isometric Milestones rising smoothly along S-curve -->
+        <div class="curve-nodes" id="curveNodes">
+          <div class="c-node" style="left:6%;  top:76%" data-tip="Start with clear fundamentals">
+            <div class="c-icon">📘</div>
+            <span data-i18n="m_basics">Basics</span>
+          </div>
+          <div class="c-node" style="left:17%; top:73%" data-tip="Labeled scientific diagrams">
+            <div class="c-icon">📐</div>
+            <span data-i18n="m_diagrams">Diagrams</span>
+          </div>
+          <div class="c-node" style="left:28%; top:65%" data-tip="Download chapter formula sheets">
+            <div class="c-icon">📄</div>
+            <span data-i18n="m_pdf">PDF Notes</span>
+          </div>
+          <div class="c-node" style="left:41%; top:47%" data-tip="Watch step-by-step YouTube video">
+            <div class="c-icon">▶️</div>
+            <span data-i18n="m_yt">YouTube</span>
+          </div>
+          <div class="c-node" style="left:54%; top:30%" data-tip="Solved examples & numericals">
+            <div class="c-icon">⚗️</div>
+            <span data-i18n="m_num">Numericals</span>
+          </div>
+          <div class="c-node" style="left:68%; top:18%" data-tip="1-minute rapid chapter revision">
+            <div class="c-icon">⏱️</div>
+            <span data-i18n="m_rev">Revision</span>
+          </div>
+          <div class="c-node" style="left:87%; top:8%" data-tip="Board exam distinction ready!">
+            <div class="c-icon">🏆</div>
+            <span data-i18n="m_top">Top Score</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="axis-x">
+        <span data-i18n="axis_few">FEW</span>
+        <span class="axis-title" data-i18n="axis_chapters">CHAPTERS MASTERED</span>
+        <span data-i18n="axis_all">ALL CHAPTERS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: RESPONSIVE TABLET + PHONE SHOWCASE FOOTER (Reference: grid t=11.0..12.0s) -->
+  <section class="footer-showcase" id="mobile-preview">
+    <div class="hero-glow footer-glow" aria-hidden="true"></div>
+    <div class="container showcase-flex">
+      <div class="showcase-left reveal-up">
+        <div class="micro-badge" data-i18n="mob_eyebrow">📱 LEARN ANYWHERE</div>
+        <h2 class="hero-title" id="mobTitle" style="font-size: clamp(2rem, 3.6vw, 3rem);">
+          Notes ready on <span class="mint-gradient">desktop &amp; phone</span>
+        </h2>
+        <p class="hero-subtitle" data-i18n="mob_sub">
+          Study anytime across desktop and mobile. Download board-ready chapter PDFs, watch synced YouTube lessons, or unlock Admin Studio to publish new notes.
+        </p>
+        <div class="hero-ctas">
+          <a href="#chapters-hub" class="btn-mint-lg" data-i18n="cta_download_notes">Download Notes</a>
+          <a href="#youtube-channel" class="btn-dark-glass" style="text-decoration:none;" data-i18n="nav_videos">YouTube Channel</a>
+          <button class="btn-dark-glass" id="footerAdminBtn" data-i18n="btn_open_admin">Open Admin Studio</button>
+        </div>
+      </div>
+
+      <!-- Mini Mobile App Frame matching right side of reference f_001 -->
+      <div class="mini-phone reveal-up" style="--delay:0.15s">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-brand">N,K<span>_</span>Coaching_Class</div>
+          <div class="phone-sub" data-i18n="phone_sub">Chapter Notes</div>
+          <div class="phone-list" id="phoneNotesPreview"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATCH TIMETABLE & WEEKLY HOMEWORK + BOARD TOPPERS -->
+    <div class="container school-hub-wrap" id="batches-homework">
+      <div class="school-grid-2">
+        <div class="school-card reveal-up">
+          <div class="micro-badge" style="margin-bottom:4px;">🕒 <span data-i18n="tt_badge">COACHING SCHEDULE</span></div>
+          <h3 class="ask-title" data-i18n="tt_title">Weekly Class Timetable</h3>
+          <div class="tt-list" id="timetableGrid"></div>
+        </div>
+
+        <div class="school-card reveal-up">
+          <div class="micro-badge" style="margin-bottom:4px;">📝 <span data-i18n="hw_badge">ASSIGNMENT &amp; PRACTICE</span></div>
+          <h3 class="ask-title" id="hwPublicTitle">Weekly Homework</h3>
+          <p class="ask-sub" id="hwPublicDesc" style="margin-bottom:10px;"></p>
+          <div class="hw-due-pill" id="hwDuePill"></div>
+          <form id="homeworkSubmitForm" class="ask-form" style="margin-top:12px;">
+            <div class="form-row-2">
+              <label class="field">
+                <span>Student Name *</span>
+                <input type="text" id="hwSubName" required placeholder="Your full name" />
+              </label>
+              <label class="field">
+                <span>Class</span>
+                <select id="hwSubClass">
+                  <option value="Class 10">Class 10</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Urdu Medium">Urdu Medium</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Your Answer / Homework Note *</span>
+              <textarea id="hwSubAnswer" rows="2" required placeholder="Type your homework solution or summary..."></textarea>
+            </label>
+            <div class="ask-foot">
+              <span class="upload-status" id="hwSubStatus"></span>
+              <button type="submit" class="btn-mint-pill">Submit Homework to Miss</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="toppers-wrap reveal-up" id="toppersShowcase">
+        <div class="micro-badge" style="margin-bottom:4px;">🏆 <span data-i18n="top_badge">PROVEN BOARD RESULTS</span></div>
+        <h3 class="ask-title" data-i18n="top_title">Our Board Toppers &amp; Achievers</h3>
+        <div class="toppers-grid" id="toppersGrid"></div>
+      </div>
+    </div>
+
+    <!-- PRIVATE "ASK NASREEN MISS" FORM (Zero Phone / Gmail Exposed) -->
+    <div class="container ask-miss-wrap" id="ask-miss">
+      <div class="ask-miss-card reveal-up">
+        <div class="ask-miss-head">
+          <div>
+            <div class="micro-badge" style="margin-bottom:4px;">🔒 <span data-i18n="ask_badge">PRIVATE INQUIRY · NO PHONE OR EMAIL EXPOSED</span></div>
+            <h3 class="ask-title" data-i18n="ask_title">Ask Nasreen Miss (Doubts &amp; Coaching Admissions)</h3>
+            <p class="ask-sub" data-i18n="ask_sub">Send a chapter question or admission request privately. Only Nasreen Miss can read your message inside Admin Studio.</p>
+          </div>
+        </div>
+        <form id="askMissForm" class="ask-form">
+          <div class="form-row-3">
+            <label class="field">
+              <span data-i18n="ask_name_lbl">Student Name *</span>
+              <input type="text" id="inqName" required placeholder="e.g. Ayesha Khan" />
+            </label>
+            <label class="field">
+              <span data-i18n="ask_class_lbl">Class / Medium</span>
+              <select id="inqClass">
+                <option value="Class 10">Class 10</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Urdu Medium">Urdu Medium</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="ask_topic_lbl">Topic</span>
+              <select id="inqTopic">
+                <option value="Chapter Doubt">Chapter Doubt</option>
+                <option value="Admission Inquiry">Admission Inquiry</option>
+                <option value="PDF Notes Request">PDF Notes Request</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span data-i18n="ask_msg_lbl">Your Question or Message *</span>
+              <textarea id="inqMsg" rows="2" required placeholder="Ask your doubt or request coaching details..."></textarea>
+            </label>
+            <label class="field">
+              <span data-i18n="ask_reply_lbl">Optional Contact / Roll No. (Private to Miss Only)</span>
+              <input type="text" id="inqReply" placeholder="Optional name/batch or how Miss can reply in class" />
+            </label>
+          </div>
+          <div class="ask-foot">
+            <span class="upload-status" id="inqStatusMsg"></span>
+            <button type="submit" class="btn-mint-lg" id="inqSubmitBtn" data-i18n="ask_submit_btn">Send Privately to Nasreen Miss</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Published Anonymous Doubt Board -->
+      <div class="faq-board-card reveal-up" id="publicFaqWrap" hidden>
+        <div class="micro-badge" style="margin-bottom:6px;">💡 <span data-i18n="faq_badge">ANSWERS BY NASREEN MISS</span></div>
+        <h3 class="ask-title" style="font-size:1.18rem;" data-i18n="faq_title">Common Student Doubts Answered</h3>
+        <div class="faq-list" id="publicFaqList"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <span class="brand-text">N,K<span class="mint-accent">_</span>Coaching<span class="mint-accent">_</span>Class</span>
+          <span class="brand-sub">BY = Nasreen Miss</span>
+        </div>
+        <div class="footer-meta">N,K_Coaching_Class BY = Nasreen Miss · Chapter PDF Notes &amp; YouTube Video Hub</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ADMIN MODAL: PDF UPLOAD + YOUTUBE VIDEO UPLOADER -->
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <div class="admin-head">
+        <div>
+          <div class="micro-badge" style="margin-bottom:4px;">ADMIN STUDIO</div>
+          <h3 id="adminModalTitle">N,K_Coaching_Class · Upload Notes &amp; Video</h3>
+        </div>
+        <button class="close-modal-btn" id="closeAdminBtn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Passcode Lock View (Zero hardcoded client secrets) -->
+      <div class="admin-auth" id="adminAuthView">
+        <div class="security-banner">
+          <span class="sec-shield">🛡️</span>
+          <div>
+            <strong>Protected Admin Access</strong>
+            <div class="sec-sub">Verified via server-side salted cryptographic check, HttpOnly session cookie &amp; CSRF guard.</div>
+          </div>
+        </div>
+        <p class="auth-desc">Enter the <strong>Nasreen Miss Admin Password</strong> to unlock chapter PDF uploads and YouTube lecture publishing.</p>
+        <form id="adminLoginForm" class="auth-row" autocomplete="off">
+          <input type="password" id="adminPassInput" placeholder="Enter Admin Password" required autocomplete="new-password" />
+          <button type="submit" class="btn-mint-lg" id="adminUnlockBtn">Unlock Admin</button>
+        </form>
+        <div class="auth-error" id="authErrorMsg" hidden></div>
+      </div>
+
+      <!-- Unlocked Upload & Manage Studio -->
+      <div class="admin-studio" id="adminStudioView" hidden>
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-adm-tab="upload">📤 Upload &amp; Chapters</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="videos">📺 Link Videos</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="quiz">📝 Quiz Editor</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="insights">📊 Insights</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="notice">📢 Notice</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="school">🏫 Batches &amp; HW</button>
+          <button type="button" class="admin-tab-btn" data-adm-tab="inquiries">💬 Inquiries (<span id="inqCount">0</span>)</button>
+          <button type="button" class="btn-dark-glass" id="adminLockBtn" style="margin-left:auto;padding:7px 14px;font-size:0.78rem;">Lock Admin</button>
+        </div>
+
+        <div id="admPaneUpload">
+        <form id="uploadChapterForm" class="upload-form">
+          <div class="form-row-2">
+            <label class="field">
+              <span>Chapter Full Title (English) *</span>
+              <input type="text" id="inTitle" required placeholder="e.g. Ch 1: Gravitation Complete Notes" />
+            </label>
+            <label class="field">
+              <span>Tab Short Name (English) *</span>
+              <input type="text" id="inShortTab" required placeholder="e.g. Gravitation" maxlength="16" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Urdu Title (اردو عنوان - Optional)</span>
+              <input type="text" id="inTitleUr" dir="rtl" placeholder="مثلاً: تجاذب — باب 1 مکمل نوٹس" />
+            </label>
+            <label class="field">
+              <span>Urdu Tab Name (Optional)</span>
+              <input type="text" id="inShortTabUr" dir="rtl" placeholder="مثلاً: تجاذب" maxlength="20" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Subject / Category Tag</span>
+              <input type="text" id="inCategory" value="SCIENCE PART 1 · CH NOTES" />
+            </label>
+            <label class="field">
+              <span>Class / Medium Filter</span>
+              <select id="inClassGroup">
+                <option value="Class 10">Class 10</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Urdu & Prep">Urdu &amp; Prep</option>
+                <option value="PYQs & Formulas">PYQs &amp; Formulas</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Isometric Graphic Theme</span>
+            <select id="inIconType">
+              <option value="metallurgy">Metallurgy / Furnace</option>
+              <option value="carbon">Carbon / Molecular</option>
+              <option value="lenses">Lenses / Optics</option>
+              <option value="space">Space / Rocket</option>
+              <option value="bio">Biology / Classification</option>
+            </select>
+          </label>
+
+          <div class="form-row-2">
+            <label class="field">
+              <span>Chapter Summary (English)</span>
+              <textarea id="inSummary" rows="2" placeholder="Key topics, formulas, diagrams &amp; important questions..."></textarea>
+            </label>
+            <label class="field">
+              <span>Urdu Summary (اردو خلاصہ - Optional)</span>
+              <textarea id="inSummaryUr" rows="2" dir="rtl" placeholder="اس سبق کے اہم نکات اور بورڈ سوالات..."></textarea>
+            </label>
+          </div>
+
+          <!-- Drag & Drop PDF File Upload -->
+          <div class="field">
+            <span>Upload Chapter Notes PDF *</span>
+            <label class="dropzone" id="pdfDropzone">
+              <input type="file" id="inPdfFile" accept="application/pdf,.pdf" hidden />
+              <div class="dz-icon">📄</div>
+              <div class="dz-text" id="dzLabel">Click to browse or drag &amp; drop a <strong>.PDF</strong> file here</div>
+              <div class="dz-sub" id="dzSub">Saved on server &amp; downloadable immediately by students</div>
+            </label>
+          </div>
+
+          <!-- YouTube Video Upload / Link + Live Preview -->
+          <div class="field">
+            <span>YouTube Video Lecture URL *</span>
+            <input type="url" id="inYoutubeUrl" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." />
+            <div class="yt-preview-box" id="ytPreviewBox" hidden>
+              <img id="ytThumbImg" alt="YouTube thumbnail" />
+              <div class="yt-preview-meta">
+                <span class="yt-ok-pill">✓ Valid YouTube ID Detected</span>
+                <div id="ytIdLabel"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span class="upload-status" id="uploadStatusMsg"></span>
+            <div class="form-btns">
+              <button type="submit" class="btn-mint-lg" id="publishBtn">Publish PDF &amp; YouTube Video</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="manage-list-wrap">
+          <div class="manage-title">Manage Published Chapters</div>
+          <div class="manage-list" id="adminManageList"></div>
+        </div>
+        </div>
+
+        <!-- TAB 2: MANUAL VIDEO-TO-CHAPTER PAIRING -->
+        <div id="admPaneVideos" hidden>
+          <p class="auth-desc" style="margin-bottom:12px;">Pair any uploaded video from channel <code>UCmMf68mOuzpRhnD631aa6Yg</code> with any Chapter Notes PDF in 1 click:</p>
+          <div class="manage-list" id="adminVideoPairList"></div>
+        </div>
+
+        <!-- TAB 3: PRIVATE STUDENT INQUIRIES INBOX -->
+        <div id="admPaneInquiries" hidden>
+          <p class="auth-desc" style="margin-bottom:12px;">Private student doubts &amp; admission messages (only visible when Admin is unlocked):</p>
+          <div class="manage-list" id="adminInquiriesList"></div>
+        </div>
+
+        <!-- TAB 4: INTERACTIVE MCQ QUIZ EDITOR -->
+        <div id="admPaneQuiz" hidden>
+          <form id="addQuizForm" class="upload-form" style="margin-bottom:18px;">
+            <div class="form-row-2">
+              <label class="field">
+                <span>Select Chapter *</span>
+                <select id="qzChapterSelect"></select>
+              </label>
+              <label class="field">
+                <span>Correct Option *</span>
+                <select id="qzCorrectIdx">
+                  <option value="0">Option A (1st)</option>
+                  <option value="1">Option B (2nd)</option>
+                  <option value="2">Option C (3rd)</option>
+                  <option value="3">Option D (4th)</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">
+                <span>Question (English) *</span>
+                <input type="text" id="qzQuestion" required placeholder="e.g. Which metal is stored under kerosene?" />
+              </label>
+              <label class="field">
+                <span>Urdu Question (Optional)</span>
+                <input type="text" id="qzQuestionUr" dir="rtl" placeholder="اردو سوال (اختیاری)" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field"><span>Option A *</span><input type="text" id="qzOpt0" required /></label>
+              <label class="field"><span>Option B *</span><input type="text" id="qzOpt1" required /></label>
+              <label class="field"><span>Option C *</span><input type="text" id="qzOpt2" required /></label>
+              <label class="field"><span>Option D *</span><input type="text" id="qzOpt3" required /></label>
+            </div>
+            <label class="field">
+              <span>Short Explanation (Shown after answer)</span>
+              <input type="text" id="qzExp" placeholder="Brief reason why this answer is correct..." />
+            </label>
+            <div class="form-footer">
+              <span class="upload-status" id="qzStatusMsg"></span>
+              <button type="submit" class="btn-mint-lg">+ Add MCQ to Quiz</button>
+            </div>
+          </form>
+          <div class="manage-title">Questions in Selected Chapter</div>
+          <div class="manage-list" id="adminQuizList"></div>
+        </div>
+
+        <!-- TAB 5: PRIVACY-SAFE REVISION INSIGHTS & DOWNLOAD COUNTS -->
+        <div id="admPaneInsights" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <span style="font-size:0.82rem;color:#b7c8bf;">Live platform insights &amp; full data backup:</span>
+            <a class="btn-mint-pill" id="exportBackupBtn" href="/api/admin/backup" download style="text-decoration:none;">💾 Export Full Backup (.json)</a>
+          </div>
+          <div class="insights-kpis" id="insightsKpis"></div>
+          <div class="manage-title" style="margin-top:16px;">Most Downloaded Chapters (Privacy-Safe Total Counts)</div>
+          <div class="manage-list" id="insightsRankList"></div>
+        </div>
+
+        <!-- TAB 6: LIVE NOTICE & EXAM COUNTDOWN EDITOR -->
+        <div id="admPaneNotice" hidden>
+          <form id="noticeForm" class="upload-form">
+            <label style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:#e4efe9;">
+              <input type="checkbox" id="notActive" checked /> Show Live Announcement Banner on Website
+            </label>
+            <label class="field">
+              <span>Announcement Text (English)</span>
+              <input type="text" id="notTextEn" placeholder="e.g. Sunday Live Science MCQ Test @ 7:00 PM" />
+            </label>
+            <label class="field">
+              <span>Announcement Text (پاک اردو)</span>
+              <input type="text" id="notTextUr" dir="rtl" placeholder="اتوار لائیو سائنس ٹیسٹ شام 7 بجے" />
+            </label>
+            <label class="field">
+              <span>Target Exam Date (Optional Countdown)</span>
+              <input type="date" id="notExamDate" />
+            </label>
+            <div class="form-footer">
+              <span class="upload-status" id="notStatusMsg"></span>
+              <button type="submit" class="btn-mint-lg">Save Notice Banner</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 7: BATCH TIMETABLE, BOARD TOPPERS & WEEKLY HOMEWORK -->
+        <div id="admPaneSchool" hidden>
+          <form id="homeworkAdminForm" class="upload-form" style="margin-bottom:20px;">
+            <div class="manage-title">📝 Weekly Homework Assignment</div>
+            <div class="form-row-2">
+              <label class="field"><span>Homework Title *</span><input type="text" id="hwAdmTitle" required /></label>
+              <label class="field"><span>Due Date / Day</span><input type="text" id="hwAdmDue" placeholder="e.g. Next Sunday" /></label>
+            </div>
+            <label class="field"><span>Urdu Title (Optional)</span><input type="text" id="hwAdmTitleUr" dir="rtl" /></label>
+            <label class="field"><span>Instructions / Questions *</span><textarea id="hwAdmInst" rows="2" required></textarea></label>
+            <div class="form-footer">
+              <span class="upload-status" id="hwAdmStatus"></span>
+              <button type="submit" class="btn-mint-pill">Update Homework</button>
+            </div>
+          </form>
+
+          <div class="manage-title">📥 Student Homework Submissions</div>
+          <div class="manage-list" id="adminHwSubsList" style="margin-bottom:20px;"></div>
+
+          <form id="addTopperForm" class="upload-form" style="margin-bottom:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.09);">
+            <div class="manage-title">🏆 Add Board Topper</div>
+            <div class="form-row-2">
+              <label class="field"><span>Student Name / Initials *</span><input type="text" id="topName" required placeholder="e.g. Ayesha K." /></label>
+              <label class="field"><span>Marks / % *</span><input type="text" id="topScore" required placeholder="e.g. 96% Science" /></label>
+            </div>
+            <div class="form-row-2">
+              <label class="field"><span>Year / Exam</span><input type="text" id="topYear" placeholder="2025 SSC" /></label>
+              <label class="field"><span>Short Note</span><input type="text" id="topNote" placeholder="Class 10 Board Topper" /></label>
+            </div>
+            <div class="form-footer">
+              <span class="upload-status" id="topStatus"></span>
+              <button type="submit" class="btn-mint-pill">+ Add Topper</button>
+            </div>
+          </form>
+          <div class="manage-list" id="adminToppersList" style="margin-bottom:20px;"></div>
+
+          <div class="manage-title" style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.09);">🕒 Edit Batch Timetable</div>
+          <div class="manage-list" id="adminTimetableList"></div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-mint-pill" id="saveTimetableBtn">Save Timetable</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Update Available Banner -->
+  <div class="update-banner" id="appUpdateBanner" hidden role="alert">
+    <span id="appUpdateText">✨ New website update available!</span>
+    <button type="button" class="btn-mint-pill" id="appUpdateNowBtn">↻ Update Now</button>
+    <button type="button" class="close-modal-btn" id="appUpdateDismissBtn" aria-label="Dismiss" style="width:28px;height:28px;">✕</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: nk-coaching-nasreen-miss
+    runtime: node
+    plan: free
+    buildCommand: "node --version"
+    startCommand: "node server.js"
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

@@ -1,0 +1,17 @@
+{
+  "name": "N,K_Coaching_Class BY Nasreen Miss",
+  "short_name": "NK Coaching",
+  "description": "Chapter PDF Notes, Practice Quizzes & Synced YouTube Lectures by Nasreen Miss",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d0a",
+  "theme_color": "#36f9ae",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
